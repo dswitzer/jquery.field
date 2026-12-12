@@ -19,3 +19,10 @@ returned as an array based on which methods you invoke.
 For elements that allow more than one option to be select (select and
 checkbox elements) you can specify a comma delimited list or an array of
 values to mark multiple options as being selected.
+
+## Live demo
+
+The interactive examples are published with GitHub Pages at
+[https://dswitzer.github.io/jquery.field/](https://dswitzer.github.io/jquery.field/).
+When `src/jquery.field.js` changes, GitHub Actions regenerates
+`build/jquery.field.min.js` and commits the updated build.

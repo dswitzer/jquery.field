@@ -1,0 +1,35 @@
+name: Update minified build
+
+on:
+  push:
+    paths:
+      - "src/jquery.field.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  minify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Minify source
+        run: npx --yes terser@5.31.0 src/jquery.field.js --compress --mangle --comments '/Copyright|Dual licensed/' --output build/jquery.field.min.js
+
+      - name: Commit minified build
+        run: |
+          if ! git diff --quiet -- build/jquery.field.min.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add build/jquery.field.min.js
+            git commit -m "chore: update minified build"
+            git push
+          fi
