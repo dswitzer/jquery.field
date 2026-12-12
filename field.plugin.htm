@@ -107,23 +107,33 @@
 		bRunOnce = true;
 	}
 
+	function getExampleData(){
+		return {
+			"input_text": "Dan G. Switzer, II",
+			"input_email": "dan@company.com",
+			"input_datetime_local": "2007-02-18T12:00",
+			"input_date": "2007-02-18",
+			"input_time": "12:00",
+			"input_week": "2007-W07",
+			"input_color": "#0066cc",
+			"input_number": "28",
+			"input_range": "90",
+			"input_password": "my password",
+			"input_hidden": "my hidden value",
+			"input_radio": "5",
+			"input_checkbox": "2,4",
+			"select_one": "2",
+			"select_multiple": "2,3,4",
+			"textarea_input": "Here's some text for my text box!!!!",
+			"input_button": "Button!",
+			"input_submit": "Submit!",
+			"input_reset": "Reset!"
+		};
+	}
+
 	function formHashSet(){
 		// set the values in the form
-		$("#frmTest").formHash(
-			{
-				"input_text": "Dan G. Switzer, II",
-				"input_password": "my password",
-				"input_hidden": "my hidden value",
-				"input_radio": "5",
-				"input_checkbox": "2,4",
-				"select_one": "2",
-				"select_multiple": "2,3,4",
-				"textarea_input": "Here's some text for my text box!!!!",
-				"input_button": "Button!",
-				"input_submit": "Submit!",
-				"input_reset": "Reset!"
-			}
-		);
+		$("#frmTest").formHash(getExampleData());
 	}
 
 	function fieldHashGet(){
@@ -142,21 +152,7 @@
 
 	function fieldHashSet(){
 		// set the values in the form
-		$("#frmTest :input").fieldHash(
-			{
-				"input_text": "Dan G. Switzer, II",
-				"input_password": "my password",
-				"input_hidden": "my hidden value",
-				"input_radio": "5",
-				"input_checkbox": "2,4",
-				"select_one": "2",
-				"select_multiple": "2,3,4",
-				"textarea_input": "Here's some text for my text box!!!!",
-				"input_button": "Button!",
-				"input_submit": "Submit!",
-				"input_reset": "Reset!"
-			}
-		);
+		$("#frmTest :input").fieldHash(getExampleData());
 	}
 	</script>
 
@@ -190,7 +186,7 @@
 <body>
 
 <h1>
-	jQuery Field Plug-in (v<span id="idPluginVersion">0.7</span>)
+	jQuery Field Plug-in (v<span id="idPluginVersion">0.9.7</span>)
 </h1>
 
 <p>
@@ -245,6 +241,14 @@
 	jQuery selector:
 	<select id="selector">
 		<option value='input[name="input_text"]'>input[type="text"]</option>
+		<option value='input[name="input_email"]'>input[type="email"]</option>
+		<option value='input[name="input_datetime_local"]'>input[type="datetime-local"]</option>
+		<option value='input[name="input_date"]'>input[type="date"]</option>
+		<option value='input[name="input_time"]'>input[type="time"]</option>
+		<option value='input[name="input_week"]'>input[type="week"]</option>
+		<option value='input[name="input_color"]'>input[type="color"]</option>
+		<option value='input[name="input_number"]'>input[type="number"]</option>
+		<option value='input[name="input_range"]'>input[type="range"]</option>
 		<option value='input[name="input_password"]'>input[type="password"]</option>
 		<option value='input[name="input_hidden"]'>input[type="hidden"]</option>
 		<option value='input[name="input_radio"]'>input[type="radio"]</option>
@@ -279,6 +283,46 @@
 			<p>
 				<code>input[type="text"]</code>
 				<input type="text" name="input_text" value="text field" />
+			</p>
+
+			<p>
+				<code>input[type="email"]</code>
+				<input type="email" name="input_email" value="jsmith@acme.com" />
+			</p>
+
+			<p>
+				<code>input[type="datetime-local"]</code>
+				<input type="datetime-local" name="input_datetime_local" value="2010-04-30T18:30" />
+			</p>
+
+			<p>
+				<code>input[type="date"]</code>
+				<input type="date" name="input_date" value="2010-04-30" />
+			</p>
+
+			<p>
+				<code>input[type="time"]</code>
+				<input type="time" name="input_time" value="18:30" />
+			</p>
+
+			<p>
+				<code>input[type="week"]</code>
+				<input type="week" name="input_week" value="2010-W17" />
+			</p>
+
+			<p>
+				<code>input[type="color"]</code>
+				<input type="color" name="input_color" value="#cccccc" />
+			</p>
+
+			<p>
+				<code>input[type="number"]</code>
+				<input type="number" name="input_number" value="10" step="1" />
+			</p>
+
+			<p>
+				<code>input[type="range"]</code>
+				<input type="range" name="input_range"  value="50" min="1" max="100" />
 			</p>
 
 			<p>
