@@ -22,7 +22,7 @@ values to mark multiple options as being selected.
 
 ## Live demo
 
-The interactive examples are published with GitHub Pages at
-[https://dswitzer.github.io/jquery.field/](https://dswitzer.github.io/jquery.field/).
+Try the [interactive example page](https://dswitzer.github.io/jquery.field/field.plugin.htm)
+in your browser.
 When `src/jquery.field.js` changes, GitHub Actions regenerates
 `build/jquery.field.min.js` and commits the updated build.
